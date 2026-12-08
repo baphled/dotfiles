@@ -422,3 +422,6 @@ gpg-sc.asc
 .local/bin/jsonschema
 .local/bin/poetry
 .local/bin/ashell
+
+# Per-machine Hyprland overrides (see .config/hypr/variables.lua)
+.config/hypr/host.lua

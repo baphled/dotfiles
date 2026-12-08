@@ -33,4 +33,8 @@ output_right = "HDMI-A-1"
 
 output_laptop = "eDP-1"
 
+-- Per-machine overrides (e.g. output_left = "DP-3") go in the untracked
+-- ~/.config/hypr/host.lua; it is optional.
+pcall(require, "host")
+
 mainMod = "SUPER" -- Sets "Windows" key as main modifier
