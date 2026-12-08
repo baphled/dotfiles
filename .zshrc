@@ -131,7 +131,7 @@ export PATH=/bin:~/bin:$PATH
 # qlty
 export QLTY_INSTALL="$HOME/.qlty"
 export PATH="$QLTY_INSTALL/bin:$PATH"
-source /home/baphled/.config/op/plugins.sh
+[[ -s "$HOME/.config/op/plugins.sh" ]] && source "$HOME/.config/op/plugins.sh"
 export PATH="$HOME/.luarocks/bin:$PATH"
 export PATH="$HOME/.opencode/bin:$PATH"
 

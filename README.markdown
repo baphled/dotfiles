@@ -28,26 +28,48 @@ the `catppuccin` theme.
 ## Install
 
 ```sh
-  git init &&
-  git remote add origin git://github.com/baphled/dotfiles.git &&
-  git pull &&
-  git submodule init &&
-  git submodule update --init --recursive &&
-  git submodule status
+cd ~
+git init
+git remote add origin git@github.com:baphled/dotfiles.git
+git fetch origin
+git checkout -t origin/master
+git submodule update --init --recursive
+~/bin/dotfiles-deps --install shell tmux   # add desktop on a Hyprland machine
 ```
+
+AI agent configs (pi, Claude Code, FlowState, opencode) are not part of these
+dotfiles. They live in the private `baphled/dotagents` repo and are symlinked
+into place by its `link.sh`.
 
 ## Dependencies
 
-We won't go into the first 3 tools, as they are _so_ common, that there's plenty
-of resources touching on them already.
+Every command these dotfiles call is listed in
+[`packages/deps.tsv`](packages/deps.tsv), with the package that provides it and
+what uses it. Packages come from Arch, chaotic-aur or the AUR.
 
-### Git
+| Tier | Needed for |
+|---|---|
+| `shell` | zsh starts cleanly: zinit, fzf, television, zoxide, eza, bat, fd, ugrep, pyenv |
+| `tmux` | tmux, sesh and the television popups on prefix `T`, `f`, `F`, `g` |
+| `desktop` | the Hyprland session: ashell, hypridle, hyprlock, awww, cliphist, screenshots |
+| `extras` | optional previews, aliases and helpers |
 
-### Tmux
+```sh
+~/bin/dotfiles-deps                  # report anything missing (exit 1 if so)
+~/bin/dotfiles-deps shell tmux       # check some tiers only
+~/bin/dotfiles-deps --install shell  # install the missing packages with paru
+```
 
-### RVM
+When a config starts calling a new command, add a line to `packages/deps.tsv`.
+zinit, starship and the tmux plugin manager (TPM) install themselves on first
+run, so they are not listed.
 
-### zinit
+### Television
+
+[Television](https://github.com/alexpasmantier/television) (`tv`) is the fuzzy
+finder behind the tmux popups (prefix `T` sessions, `f` and `F` files, `g` git
+branches) and the zsh widgets set up by `tv init zsh`. Its channels live in
+`.config/television/cable`; the `files` and `sesh` channels need `fd`.
 
 ### Sesh
 
@@ -118,9 +140,9 @@ We've also adopted `fzf` for fuzzy finding and integrated it into both `zsh`,
 `tmux` and `neovim`. This way we're able to quickly find things without our system
 in a uniform way.
 
-### exa
+### eza
 
-![exa](https://github.com/baphled/dotfiles/assets/37376/635eee61-72fa-4848-be28-2b43c5c76e62)
+![eza](https://github.com/baphled/dotfiles/assets/37376/635eee61-72fa-4848-be28-2b43c5c76e62)
 
 We use this as a replacement for `ls`. Mostly, this is used for previews within
 `fzf` but we also use it to display colourised information for files within our
@@ -133,9 +155,9 @@ a bit quicker, which is important when we're working with directories that have
 a large amount of contents. It's also important to be able to generate fuzzy
 finder results as quickly as possible, and this is were `ripgrep` truly shines.
 
-### neofetch
+### fastfetch
 
-![neofetch](https://github.com/baphled/dotfiles/assets/37376/ce6b936c-ff9d-4c73-84ab-c1b7425c0649)
+![fastfetch](https://github.com/baphled/dotfiles/assets/37376/ce6b936c-ff9d-4c73-84ab-c1b7425c0649)
 
 I've always want to enhance how my terminal looks. For this we've introduced
 `fastfetch` to display information about the machine we're working on. We've
@@ -146,7 +168,7 @@ terminal as consistent as possible whilst providing our own look and feel to it.
 ## Development
 
 ```sh
-git clone git://github.com/baphled/dotfiles.git
+git clone git@github.com:baphled/dotfiles.git
 npm install
 ```
 

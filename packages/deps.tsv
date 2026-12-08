@@ -1,0 +1,67 @@
+# Runtime dependencies of these dotfiles, one per line:
+# tier<TAB>command<TAB>package<TAB>used by
+#
+# Tiers: shell (zsh works), tmux (tmux and its popups work), desktop (the
+# Hyprland session works), extras (optional previews, aliases and helpers).
+# Packages come from Arch, chaotic-aur or the AUR; install with paru.
+# Checked by bin/dotfiles-deps.
+shell	zsh	zsh	login shell
+shell	git	git	zinit bootstrap, fzf-git.sh
+shell	curl	curl	zinit downloads (starship)
+shell	nvim	neovim	$EDITOR, sesh default session
+shell	fzf	fzf	completion, fzf-tab, ~/.fzf.zsh
+shell	tv	television	.zshrc (tv init zsh), aliasrc, tmux popups
+shell	fd	fd	television files and sesh channels
+shell	bat	bat	television previews, aliasrc, fzf previews
+shell	eza	eza	aliasrc, fzf previews
+shell	rg	ripgrep	FZF_DEFAULT_COMMAND
+shell	zoxide	zoxide	.zshrc, sesh, television
+shell	ugrep	ugrep	aliasrc (grep, egrep, fgrep)
+shell	pyenv	pyenv	.zshenv, .zprofile
+shell	fastfetch	fastfetch	bin/fastfetch_autoscale on login
+shell	terminfo:xterm-ghostty	ghostty-terminfo	.zshrc sets TERM=xterm-ghostty outside tmux (needed on SSH hosts too)
+tmux	tmux	tmux	tmuxfiles submodule (TPM self-installs via git)
+tmux	terminfo:tmux-256color	ncurses	.zshrc sets TERM=tmux-256color inside tmux
+tmux	sesh	sesh-bin	tmux prefix T popup, television sesh channel
+tmux	jq	jq	tmux-powerline weather segment
+desktop	Hyprland	hyprland	.config/hypr
+desktop	hypridle	hypridle	hypr autostart
+desktop	hyprlock	hyprlock	hypridle, lock binding, ashell
+desktop	hyprpicker	hyprpicker	colour picker binding, grimblast.sh
+desktop	ashell	ashell-bin	status bar (hypr autostart)
+desktop	awww-daemon	awww	wallpaper (hypr autostart)
+desktop	cliphist	cliphist	clipboard history
+desktop	wl-copy	wl-clipboard	clipboard, grimblast.sh
+desktop	grim	grim	screenshots (grimblast.sh)
+desktop	slurp	slurp	region select (grimblast.sh)
+desktop	brightnessctl	brightnessctl	brightness keys, hypridle
+desktop	wpctl	wireplumber	volume keys
+desktop	playerctl	playerctl	media keys
+desktop	notify-send	libnotify	grimblast.sh, record-script.sh
+desktop	nm-applet	network-manager-applet	hypr autostart
+desktop	fuzzel	fuzzel	clipboard and emoji pickers
+desktop	wofi	wofi	menu ($menu)
+desktop	ghostty	ghostty	terminal; also provides xterm-ghostty terminfo for $TERM
+desktop	thunar	thunar	file manager ($fileManager)
+desktop	btop	btop	monitor binding
+desktop	neomutt	neomutt	mail binding
+desktop	obsidian	obsidian	notes binding
+desktop	tesseract	tesseract	OCR screenshot binding (also needs tesseract-data-eng)
+desktop	op	1password-cli	hypr 1Password scripts, .config/zsh/op-init.zsh
+desktop	brave	brave-bin	$browser
+desktop	wf-recorder	wf-recorder	record-script.sh
+desktop	pactl	libpulse	record-script.sh
+desktop	garuda-update	garuda-update	update binding, ashell
+extras	delta	git-delta	fzf git previews (falls back to cat)
+extras	ranger	ranger	file manager config
+extras	pdftotext	poppler	ranger previews
+extras	rsvg-convert	librsvg	ranger previews
+extras	mpv	mpv	ranger rifle
+extras	xsel	xsel	ranger copy commands
+extras	chafa	chafa	fastfetch logo, fzf image previews
+extras	hyprlang2lua	hyprlang2lua	.config/hypr/scripts/sync-lua.sh
+extras	hwinfo	hwinfo	aliasrc (hw)
+extras	expac	expac	aliasrc (big, rip)
+extras	reflector	reflector	aliasrc (mirror*)
+extras	wget	wget	aliasrc
+extras	pkgfile	pkgfile	command-not-found hook in .zshrc
