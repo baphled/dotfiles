@@ -32,7 +32,7 @@ cd ~
 git init
 git remote add origin git@github.com:baphled/dotfiles.git
 git fetch origin
-git checkout -t origin/master
+git checkout -f -t origin/master   # -f replaces the skeleton .bashrc etc.
 git submodule update --init --recursive
 ~/bin/dotfiles-deps --install shell tmux   # add desktop on a Hyprland machine
 ```
